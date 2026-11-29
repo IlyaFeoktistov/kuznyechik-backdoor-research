@@ -672,6 +672,8 @@ The reference cipher (`src/gost/kuznechik.py`) and the tables in
 
 ## Open work
 
+Stage I0 (literature coverage map and the plan for stage I): see [COVERAGE.md](COVERAGE.md).
+
 - An upper bound on the information carried by a 3-round extension of the
   exact §6 channel, to see whether any signal survives.
 - Differential clustering (beyond single characteristics) for the c = 02/e1
