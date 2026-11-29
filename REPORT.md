@@ -628,6 +628,54 @@ In particular, the TKlog structure gives no multiplicative related-key
 relation. These are bounds and classifications within stated models, not a
 proof that no related-key attack on Kuznyechik exists.
 
+## Stage I1: validation of the 9-round distinguisher (ePrint 2025/1238)
+
+Script `experiments/i1/validate_ecd.py`; the protocol was committed before the
+run (commit d4ce16b). Output in `results/i1/` (`--log2n 25 --seed 11`, about 40 min
+on 16 cores).
+
+**The claim.** ePrint 2025/1238, also §8 of arXiv:2507.02181v4, reports a
+distinguisher on 9-round Kuznyechik without the initial whitening key:
+- pairs x' = c·x ⊕ a, with a in one byte, recording the one-byte output
+  difference;
+- 65 280 cells, 5·10⁶ pairs per configuration;
+- strongest cell 130 hits against 76.6 expected ("1.7×", c = 04, byte 8),
+  after screening about 36 configurations.
+
+The arXiv version itself calls this exploratory.
+
+**The authors' own data.** The two runs (seeds 37 and 42) disagree.
+- (04, byte 8) is "significant" with seed 42 but gives 1.5× and p = 0.76 with
+  seed 37.
+- Each run flags different configurations.
+- All reported maxima at all rounds and all c lie at 1.5–1.7×.
+
+**Null calibration.** Simulate their scale (36 × 65 280 cells × 5·10⁶ pairs)
+under exact uniformity, 1000 times. The largest cell has median 124 hits (1.62×)
+and P[max ≥ 130] = 0.041, before accounting for any screening. So 1.7× is the
+expected maximum of pure noise.
+
+**Predeclared test.** The same experiment on fresh random keys, with
+N = 2²⁵ pairs per pass (expected 514 per cell):
+- all 7 multipliers and both readings of "byte 8" (index 7 or 8);
+- rounds 1–9;
+- groups: π without whitening, π standard, 2 random S-boxes, 2 affine copies.
+
+| test | result |
+|---|---|
+| H1: π, no whitening, r = 5–9, 70 units × 2 tests (max cell and χ²), Bonferroni α = 0.01 | **0 rejections** |
+| H2: the authors' cell (29, 8d), c = 04, r = 9 | 548 and 529 hits vs 514 expected; p = 0.14 and 0.52 |
+| positive control, c = 01, r = 1 | z_χ² ≈ 4660, max cell 8–14× (structure detected) |
+| r ≥ 2, every group and every c | median max-cell ratio 1.19, as expected for noise; χ² z within ±3 |
+
+π behaves exactly like random S-boxes and affine copies from round 2 on. A real
+1.7× cell would give about 874 hits against 514, about 16σ, so the test had
+ample power. We also do not see the non-uniformity the paper reports for
+c = 01 at 5–7 rounds (G-test p down to 10⁻¹⁰).
+
+**Conclusion.** The 9-round observation is not reproduced. It is consistent
+with the maximum of noise over a screened family of tests. This closes R7.
+
 ## Issues found in the earlier scripts
 
 - `experiments/sbox_analysis.py` computes nonlinearity from the 8 single output
@@ -702,6 +750,7 @@ python3 experiments/interaction/run_stage_f.py --n 200 --seed 2     # F (~10 min
 python3 experiments/interaction/run_stage_f.py --n 100 --seed 1     # F replication
 python3 experiments/keys/stage_g.py --n 2000 --seed 7              # G (~20 s)
 python3 experiments/keys/stage_g.py --n 1000 --seed 8              # G replication
+python3 experiments/i1/validate_ecd.py --log2n 25 --seed 11        # I1 (~40 min)
 ```
 
 ## References
