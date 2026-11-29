@@ -223,6 +223,7 @@ scripts.
 Not reproduced. The authors call it exploratory, because configurations were
 selected after preliminary screening. It also omits the initial whitening key,
 so it is **not** standard Kuznyechik. It carries no confirmatory weight.
+**Update:** tested with a predeclared protocol in stage I1 and not reproduced.
 
 ## Design-level backdoor audit (stages A–D)
 
