@@ -1,0 +1,40 @@
+structured images NOT explained by the TKlog: {'pi': 0, 'pi_inv': 0} (of 272 ADD sets each)
+pi    : {'ADD.min_adim': 4, 'ADD.n_adim_le5': 17, 'ADD.max_mconc': 14, 'ADD.n_mconc_ge8': 1, 'MUL.min_adim': 4, 'MUL.n_adim_le5': 17, 'MUL.max_mconc': 14, 'MUL.n_mconc_ge8': 1}
+pi^-1 : {'ADD.min_adim': 4, 'ADD.n_adim_le5': 16, 'ADD.max_mconc': 15, 'ADD.n_mconc_ge8': 16, 'MUL.min_adim': 5, 'MUL.n_adim_le5': 1, 'MUL.max_mconc': 14, 'MUL.n_mconc_ge8': 1}
+  structured images pi.ADD: 17; e.g. [{'key': [1, 0], 'adim': 4, 'mconc': 2}, {'key': [2, 0], 'adim': 5, 'mconc': 14}, {'key': [3, 0], 'adim': 5, 'mconc': 2}]
+  structured images pi.MUL: 17; e.g. [{'key': [0], 'adim': 4, 'mconc': 2}, {'key': [1], 'adim': 4, 'mconc': 14}, {'key': [2], 'adim': 4, 'mconc': 1}]
+  structured images pi_inv.ADD: 16; e.g. [{'key': [1, 0], 'adim': 5, 'mconc': 15}, {'key': [1, 2], 'adim': 5, 'mconc': 15}, {'key': [1, 4], 'adim': 5, 'mconc': 15}]
+  structured images pi_inv.MUL: 1; e.g. [{'key': [0], 'adim': 5, 'mconc': 14}]
+  R S    ADD.min_adim    : pi=  4  controls 7/7.0/8  p(<=)=0.0010 p(>=)=1.0000
+  R S    ADD.n_adim_le5  : pi= 17  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  R S    ADD.max_mconc   : pi= 14  controls 4/5.0/8  p(<=)=1.0000 p(>=)=0.0010
+  R S    ADD.n_mconc_ge8 : pi=  1  controls 0/0.0/1  p(<=)=1.0000 p(>=)=0.0020
+  R S    MUL.min_adim    : pi=  4  controls 6/8.0/8  p(<=)=0.0010 p(>=)=1.0000
+  R S    MUL.n_adim_le5  : pi= 17  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  R S    MUL.max_mconc   : pi= 14  controls 3/4.0/6  p(<=)=1.0000 p(>=)=0.0010
+  R S    MUL.n_mconc_ge8 : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv ADD.min_adim    : pi=  4  controls 7/7.0/8  p(<=)=0.0010 p(>=)=1.0000
+  R Sinv ADD.n_adim_le5  : pi= 16  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv ADD.max_mconc   : pi= 15  controls 4/5.0/9  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv ADD.n_mconc_ge8 : pi= 16  controls 0/0.0/1  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv MUL.min_adim    : pi=  5  controls 7/8.0/8  p(<=)=0.0010 p(>=)=1.0000
+  R Sinv MUL.n_adim_le5  : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv MUL.max_mconc   : pi= 14  controls 3/4.0/6  p(<=)=1.0000 p(>=)=0.0010
+  R Sinv MUL.n_mconc_ge8 : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  A S    ADD.min_adim    : pi=  4  controls 5/7.0/8  p(<=)=0.0010 p(>=)=1.0000
+  A S    ADD.n_adim_le5  : pi= 17  controls 0/0.0/1  p(<=)=1.0000 p(>=)=0.0010
+  A S    ADD.max_mconc   : pi= 14  controls 4/5.0/8  p(<=)=1.0000 p(>=)=0.0010
+  A S    ADD.n_mconc_ge8 : pi=  1  controls 0/0.0/1  p(<=)=1.0000 p(>=)=0.0020
+  A S    MUL.min_adim    : pi=  4  controls 6/8.0/8  p(<=)=0.0010 p(>=)=1.0000
+  A S    MUL.n_adim_le5  : pi= 17  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  A S    MUL.max_mconc   : pi= 14  controls 3/4.0/7  p(<=)=1.0000 p(>=)=0.0010
+  A S    MUL.n_mconc_ge8 : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv ADD.min_adim    : pi=  4  controls 7/7.0/8  p(<=)=0.0010 p(>=)=1.0000
+  A Sinv ADD.n_adim_le5  : pi= 16  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv ADD.max_mconc   : pi= 15  controls 4/5.0/8  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv ADD.n_mconc_ge8 : pi= 16  controls 0/0.0/1  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv MUL.min_adim    : pi=  5  controls 7/8.0/8  p(<=)=0.0010 p(>=)=1.0000
+  A Sinv MUL.n_adim_le5  : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv MUL.max_mconc   : pi= 14  controls 3/4.0/7  p(<=)=1.0000 p(>=)=0.0010
+  A Sinv MUL.n_mconc_ge8 : pi=  1  controls 0/0.0/0  p(<=)=1.0000 p(>=)=0.0010
+time 2s
