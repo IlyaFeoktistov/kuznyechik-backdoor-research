@@ -17,6 +17,8 @@ G2 byte-diagonal F2-linear D with L D L^-1 byte-diagonal: F2-dimension 8; all of
    A.cntK_ge6: pi= 36  controls min/median/max = 12/36.0/246  p(>=pi)=0.6014
    A.cntT_ge6: pi= 34  controls min/median/max = 14/38.0/244  p(>=pi)=0.6823
    (2s)
+G2b block-monomial maps compatible with L: precondition (cross-ratios per row generate K*): min group order 255; solutions (tau, sigma, Frobenius f): 1, nontrivial: 0
+    positive control (random circulant): 16 solutions, 16 with tau = sigma, f = 0 (cyclic shifts expected: 16)
 G1 related-key truncated trails (weight model, exact for branch number 17)
    R  single-key  RK:ks=0  ks<=10  ks<=25  ks<=51  (data-path active S-boxes)
    1           1        0       0       0       0
@@ -37,5 +39,5 @@ G1 related-key truncated trails (weight model, exact for branch number 17)
    R=7 Pareto (ks, data) with ks <= 200: [(107, 3), (121, 2), (137, 1)]
    R=8 Pareto (ks, data) with ks <= 200: [(143, 4), (144, 3), (157, 2)]
    R=9 Pareto (ks, data) with ks <= 200: [(143, 4), (157, 3), (172, 2)]
-   rounds after which every RK trail (ks <= 51) has p <= 2^-130: R = 4  (6s)
-total 13s
+   rounds after which every RK trail (ks <= 51) has p <= 2^-130: R = 4  (4s)
+total 19s

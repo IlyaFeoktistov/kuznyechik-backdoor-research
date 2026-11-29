@@ -25,7 +25,7 @@ code, seeds and raw output in this repository.
 | Attack on the full 10 rounds? | **None known or found.** The family where the gain appears cannot be used at ≥ 3 rounds at all. |
 | Practical key recovery? | Only for **2 rounds**, and that attack works for *any* S-box. |
 | Known classes of design-level trapdoors (partition, linear/nonlinear invariants, algebraic)? | **None found** in π, L, the constants or the key schedule. The one structural surprise in L is explained by a public MDS construction. |
-| Weak keys or related-key properties (stage G)? | **None usable beyond 3 rounds.** Every related-key trail over ≥ 4 rounds costs ≥ 71 active S-boxes in the key schedule (p ≤ 2⁻³⁵⁵). The TKlog gives no multiplicative related-key relation. L admits no invariant subspaces of product form. |
+| Weak keys or related-key properties (stage G)? | **None usable beyond 3 rounds, within the models studied.** Any related-key trail over ≥ 4 rounds that is fixed in advance costs ≥ 71 active S-boxes in the key schedule (p ≤ 2⁻³⁵⁵, Markov assumption, single trails). The TKlog gives no multiplicative related-key relation; L admits no bytewise or byte-permuting linear relation other than scalars. L admits no invariant subspaces of product form. |
 | Proof of a deliberate backdoor? | **No.** There is strong evidence the published design story is incomplete. That is a different claim. |
 
 ## Background: why people suspect a backdoor
@@ -490,19 +490,38 @@ least as many key-schedule blocks.
 | 6 | (107, 3), (108, 2), (122, 1) |
 | 9 (full) | (143, 4), (157, 3), (172, 2) |
 
-Every block of 8 Feistel steps in the key schedule costs at least 35 active
-S-boxes. With the maximum differential probability of π (2⁻⁵), a key-schedule
-trail with ks active S-boxes is followed by at most a fraction 2⁻⁵ᵏˢ of key
-pairs. Any trail over ≥ 4 rounds needs ks ≥ 71, so p ≤ 2⁻³⁵⁵ < 2⁻²⁵⁶: **not
-even one key pair is expected to follow it.** For the full cipher the bound is
-2⁻⁷¹⁵. For 2–3 rounds a related-key trail exists only for a weak-key class
-with a fraction ≤ 2⁻¹⁷⁵ of the keys, and 2 rounds are already broken in the
-single-key setting (R4).
+The front comes from an exhaustive dynamic program over the weight model, so it
+covers **all** truncated trails allowed by the MDS rules. Real trails can only
+be more expensive. Every block of 8 Feistel steps in the key schedule costs at
+least 35 active S-boxes.
 
-**Limits.** These are bounds on single trails under the usual Markov
-assumption. Clustering into differentials is not included. The margin for
-≥ 4 rounds is about 100 bits, so clustering would have to be extreme to change
-the conclusion.
+**What the numbers mean, and what they do not mean.** The maximum differential
+probability of π is 2⁻⁵. Fix in advance a key-schedule trail with ks active
+S-boxes. This fixes the master-key difference ΔM. Take M uniformly at random
+and assume the usual Markov independence between steps. Then (M, M ⊕ ΔM)
+follows that trail with probability ≤ 2⁻⁵ᵏˢ. The expected number of master keys
+M for which it does is ≤ 2²⁵⁶ · 2⁻⁵ᵏˢ.
+
+- For any trail over ≥ 4 rounds, ks ≥ 71, so this expected number is
+  ≤ 2²⁵⁶⁻³⁵⁵ = 2⁻⁹⁹. For the full cipher it is ≤ 2²⁵⁶⁻⁷¹⁵.
+- This does **not** say that no key pair follows *some* trail. Every pair
+  (M, M') follows exactly one trail, its own, and there are far more trails
+  than 2⁹⁹. The statement concerns an attacker who has to commit to a trail, or
+  to a key relation, before seeing the key. That is what a related-key attack
+  needs.
+- For 2–3 rounds, a trail fixed in advance can hold for a weak-key class of at
+  most 2²⁵⁶⁻¹⁷⁵ = 2⁸¹ master keys. 2 rounds are already broken with a single
+  key anyway (R4).
+
+**Limits.**
+- These are bounds on single trails, not on differentials. Clustering many
+  trails with the same input and output differences is not counted. The margin
+  for ≥ 4 rounds is about 100 bits, so clustering would have to be extreme to
+  change the conclusion. It is not *proven* that it cannot be.
+- The Markov assumption is a heuristic. The key schedule is a fixed function
+  with fixed constants, not a cipher with independent round keys.
+- Only XOR differences are covered. Other key relations are covered only as far
+  as G2 goes.
 
 ### G2. Multiplicative related keys
 
@@ -517,6 +536,21 @@ such as a TKlog.
   space has F₂-dimension 8 and consists exactly of the scalars c·I, c ∈ K.
   Multiplications in the hidden field T, Frobenius maps and every other
   bytewise linear map are excluded by L.
+- **Byte permutations as well (G2b).** S-layers commute with byte
+  permutations, so the classification is extended to block-monomial maps
+  D = P_σ · diag(Aⱼ): byte permutations combined with arbitrary bytewise
+  F₂-linear maps, with L D = D' L and D' of the same form.
+  - Write D' = P_τ · diag(Bᵢ). Then Bᵢ conjugates multiplication by each
+    cross-ratio of L into multiplication by a cross-ratio. For L the
+    cross-ratios with any fixed first row generate all of K* (checked for all
+    16 rows). So Bᵢ normalises K* in GL(8, F₂), i.e. Bᵢ(x) = b·x^(2^f).
+  - What remains is a finite search over (τ, σ, f) on cross-ratios, done
+    exhaustively by backtracking.
+  - **Result: only the identity permutation with f = 0.** Combined with the
+    linear-algebra step, the only block-monomial relations compatible with L
+    are the scalars c·I.
+  - Positive control: for a random circulant matrix the same search finds all
+    16 cyclic byte shifts.
 - **S-box test.** N(c, d) = #{y : π(c·y) = d·π(y)}.
 
 | statistic | π | random (n=2000), min/median/max | affine copies (n=2000) |
@@ -531,6 +565,20 @@ structure does not produce multiplicative self-similarity π(c·y) = d·π(y).
 The best multiplicative related-key chain through the data path alone has
 probability 2⁻⁸³ for one round and 2⁻⁷⁹⁴ for 9 rounds. That ignores the key
 schedule, whose constants break the relation further.
+
+**Scope.** G2 covers exactly the relations x' = D x, K'ᵣ = Dᵣ Kᵣ with D
+block-monomial and F₂-linear, holding bytewise with the probability N(c, d)/256.
+It does not cover:
+- affine relations mixing a linear map with a XOR difference
+  (x' = D x ⊕ δ);
+- relations that are not bytewise at the S-layer;
+- nonlinear relations between keys;
+- related-key attacks of other kinds, such as boomerangs, or related-key
+  differentials with clustering.
+
+So the negative result is specific to the multiplicative relation that the
+TKlog structure would most naturally suggest. It is not a statement about
+related-key attacks in general.
 
 ### G3. Weak keys through invariant subspaces of product form
 
@@ -555,22 +603,30 @@ The vectorised key schedule was checked against the reference. Over 200 keys
 and all 256 single-bit flips, K₃…K₁₀ change by 64.0 bits on average. The mean
 for each flipped bit lies in 62.5–65.6. Every round-key difference from K₃ on
 has at least 13 nonzero bytes. That is consistent with random 16-byte
-differences.
+differences. These are sanity checks: they found no obvious defect, but they are
+not evidence of cryptographic strength.
 
 ### Slide and self-similarity
 
 The key schedule uses 32 distinct constants Cᵢ = L(Vec₁₂₈(i)). A slid pair
 (K'ⱼ = Kⱼ₊ₛ for all j) needs the 8-step blocks with different constants to agree
 on the same 256-bit input. Each extra block adds an independent 256-bit
-condition, so no slid key pairs are expected. Probability-one related-key
+condition, so no slid key pairs are expected (a heuristic count, not a proof). Probability-one related-key
 properties, such as the DES complementation property, would show up in G1 as a
 trail with zero active S-boxes. Apart from the trivial 1-round case, there is
 none.
 
-**Stage G result.** No weak-key classes or related-key properties were found
-that could be used against more than 3 rounds. In particular, the TKlog
-structure gives no multiplicative related-key relation. All findings are bounds
-within the stated models, not a proof that no related-key attack exists.
+**Stage G result.** Within the models studied, no weak-key class and no
+related-key property usable against more than 3 rounds was found:
+- XOR-difference trails, under the Markov assumption;
+- block-monomial linear key relations, which include the multiplicative
+  relations of the TKlog;
+- invariant subspaces of product form;
+- slid pairs.
+
+In particular, the TKlog structure gives no multiplicative related-key
+relation. These are bounds and classifications within stated models, not a
+proof that no related-key attack on Kuznyechik exists.
 
 ## Issues found in the earlier scripts
 

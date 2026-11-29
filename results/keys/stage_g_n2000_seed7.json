@@ -118,6 +118,53 @@
    }
   }
  },
+ "G2b": {
+  "precondition_min_group_order": 255,
+  "solutions": [
+   {
+    "f": 0,
+    "tau": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "sigma": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "nontrivial": 0,
+  "control_circulant_solutions": 16,
+  "control_shift_solutions": 16
+ },
  "G1": {
   "kscap": 51,
   "du": 8,
