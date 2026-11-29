@@ -25,6 +25,7 @@ code, seeds and raw output in this repository.
 | Attack on the full 10 rounds? | **None known or found.** The family where the gain appears cannot be used at ≥ 3 rounds at all. |
 | Practical key recovery? | Only for **2 rounds**, and that attack works for *any* S-box. |
 | Known classes of design-level trapdoors (partition, linear/nonlinear invariants, algebraic)? | **None found** in π, L, the constants or the key schedule. The one structural surprise in L is explained by a public MDS construction. |
+| Weak keys or related-key properties (stage G)? | **None usable beyond 3 rounds.** Every related-key trail over ≥ 4 rounds costs ≥ 71 active S-boxes in the key schedule (p ≤ 2⁻³⁵⁵). The TKlog gives no multiplicative related-key relation. L admits no invariant subspaces of product form. |
 | Proof of a deliberate backdoor? | **No.** There is strong evidence the published design story is incomplete. That is a different claim. |
 
 ## Background: why people suspect a backdoor
@@ -346,7 +347,7 @@ already showed: a few bits in characteristics that cannot be used from
   not a trapdoor. It matters only once an attack has already recovered two
   consecutive 128-bit round keys.
 - (K₁, K₂) *is* the master key, so there are no equivalent master keys.
-- Weak-key classes and related-key attacks were **not** studied.
+- Weak-key classes and related-key attacks: see stage G.
 
 ### E. Streebog
 
@@ -454,6 +455,123 @@ The seed-1 run (n = 100) gives the same picture. In two random S-boxes no
 
 None of this changes the absence of an attack.
 
+## Stage G: weak keys and related keys
+
+Script: `experiments/keys/stage_g.py`. Outputs: `results/keys/` (main run
+`--n 2000 --seed 7`, replication `--n 1000 --seed 8`; identical deterministic
+parts, the same conclusions from the controls). Runtime is under 20 s.
+
+### G1. Related-key XOR-differential trails
+
+**Model.** Byte-truncated trails over the data path and the key schedule
+together, tracked by byte weights. L is MDS with branch number 17, so every pair
+of input and output patterns with |in| + |out| ≥ 17 is allowed. A XOR of weights
+a and b can give any weight in [|a − b|, min(16, a + b)]. Under these rules the
+weight model is the exact projection of the byte-pattern model. It ignores the
+actual coefficients of L and the constants, so it gives a **lower bound** on the
+number of active S-boxes of any real trail. Active S-boxes of the data path and
+of the key schedule are counted separately. The key schedule is counted only up
+to the last round key the trail uses. Starting at round 1 is the cheapest
+alignment for the attacker: a window that starts at an even round needs at
+least as many key-schedule blocks.
+
+**Single-key sanity check.** 1/17/18/34/35/51/52/68/69 active S-boxes for
+1–9 rounds, i.e. the usual 17 per two rounds.
+
+**Related key.** Pareto front: (key-schedule actives, data-path actives).
+
+| rounds | front (ks, data) |
+|---|---|
+| 1 | (0, 0): trivial, K₁ and K₂ are the master key |
+| 2 | (35, 1), (36, 0) |
+| 3 | (35, 1), (51, 0) |
+| 4 | (71, 1) |
+| 5 | (71, 2), (86, 1) |
+| 6 | (107, 3), (108, 2), (122, 1) |
+| 9 (full) | (143, 4), (157, 3), (172, 2) |
+
+Every block of 8 Feistel steps in the key schedule costs at least 35 active
+S-boxes. With the maximum differential probability of π (2⁻⁵), a key-schedule
+trail with ks active S-boxes is followed by at most a fraction 2⁻⁵ᵏˢ of key
+pairs. Any trail over ≥ 4 rounds needs ks ≥ 71, so p ≤ 2⁻³⁵⁵ < 2⁻²⁵⁶: **not
+even one key pair is expected to follow it.** For the full cipher the bound is
+2⁻⁷¹⁵. For 2–3 rounds a related-key trail exists only for a weak-key class
+with a fraction ≤ 2⁻¹⁷⁵ of the keys, and 2 rounds are already broken in the
+single-key setting (R4).
+
+**Limits.** These are bounds on single trails under the usual Markov
+assumption. Clustering into differentials is not included. The margin for
+≥ 4 rounds is about 100 bits, so clustering would have to be extreme to change
+the conclusion.
+
+### G2. Multiplicative related keys
+
+XOR with the key commutes with any F₂-linear map D: D x ⊕ D k = D(x ⊕ k). So the
+relation x' = D x, K'ᵣ = Dᵣ Kᵣ passes the X layer for free. It passes the
+S-layer when π(A y) = B π(y) bytewise, and L when L D L⁻¹ is again bytewise.
+This is the natural related-key test for a multiplicatively structured S-box
+such as a TKlog.
+
+- **Complete classification.** All byte-diagonal F₂-linear D with L D L⁻¹ also
+  byte-diagonal were found by linear algebra (2048 unknowns). The solution
+  space has F₂-dimension 8 and consists exactly of the scalars c·I, c ∈ K.
+  Multiplications in the hidden field T, Frobenius maps and every other
+  bytewise linear map are excluded by L.
+- **S-box test.** N(c, d) = #{y : π(c·y) = d·π(y)}.
+
+| statistic | π | random (n=2000), min/median/max | affine copies (n=2000) |
+|---|---|---|---|
+| max N in K | 7 | 6 / 7 / 11 (p(≥π) = 0.93) | 6 / 7 / 10 (0.92) |
+| max N in T (diagnostic) | 8 | 6 / 7 / 11 (0.27) | 6 / 7 / 11 (0.28) |
+| #(c, d) with N ≥ 6 in K | 36 | median 38 (0.60) | median 36 (0.58) |
+| #(c, d) with N ≥ 6 in T | 34 | median 38 (0.69) | median 38 (0.69) |
+
+π is a typical permutation here, **even over its own hidden field T**. The TKlog
+structure does not produce multiplicative self-similarity π(c·y) = d·π(y).
+The best multiplicative related-key chain through the data path alone has
+probability 2⁻⁸³ for one round and 2⁻⁷⁹⁴ for 9 rounds. That ignores the key
+schedule, whose constants break the relation further.
+
+### G3. Weak keys through invariant subspaces of product form
+
+An invariant subspace attack (PRINTcipher, Midori) works for the weak keys
+whose round keys lie in a coset of a subspace U. With U = V₀ × … × V₁₅, the S-layer
+needs equal dimensions of Vⱼ and of their images, and L(U) must again be a
+product. Write L = (mᵢⱼ). Then the projection of L(U) on byte i contains every
+mᵢⱼVⱼ. Comparing dimensions forces all Vⱼ to have the same dimension and
+Vⱼ = mᵢⱼ⁻¹mᵢₖVₖ for all i, j, k. Hence V₀ is invariant under multiplication by
+every cross-ratio mᵢⱼmᵢₖ⁻¹mₗₖmₗⱼ⁻¹.
+
+For L the cross-ratios take **all 255** nonzero values and generate K*. So
+Vⱼ ∈ {0, K}: **no nontrivial invariant subspace of product form exists, for any
+key and any S-box.** This is a property of L alone. Together with stage A, which
+excludes coset partitions that survive every key, it rules out the classical
+invariant-subspace weak keys. It does not cover invariant subspaces that are
+not products of byte subspaces, nor weak-key nonlinear invariants of degree > 2.
+
+### G4. Key-schedule avalanche
+
+The vectorised key schedule was checked against the reference. Over 200 keys
+and all 256 single-bit flips, K₃…K₁₀ change by 64.0 bits on average. The mean
+for each flipped bit lies in 62.5–65.6. Every round-key difference from K₃ on
+has at least 13 nonzero bytes. That is consistent with random 16-byte
+differences.
+
+### Slide and self-similarity
+
+The key schedule uses 32 distinct constants Cᵢ = L(Vec₁₂₈(i)). A slid pair
+(K'ⱼ = Kⱼ₊ₛ for all j) needs the 8-step blocks with different constants to agree
+on the same 256-bit input. Each extra block adds an independent 256-bit
+condition, so no slid key pairs are expected. Probability-one related-key
+properties, such as the DES complementation property, would show up in G1 as a
+trail with zero active S-boxes. Apart from the trivial 1-round case, there is
+none.
+
+**Stage G result.** No weak-key classes or related-key properties were found
+that could be used against more than 3 rounds. In particular, the TKlog
+structure gives no multiplicative related-key relation. All findings are bounds
+within the stated models, not a proof that no related-key attack exists.
+
 ## Issues found in the earlier scripts
 
 - `experiments/sbox_analysis.py` computes nonlinearity from the 8 single output
@@ -485,7 +603,10 @@ The reference cipher (`src/gost/kuznechik.py`) and the tables in
    from 3 rounds on.
 4. **Practical key recovery: only for 2 rounds**, and it is generic. With a
    random S-box it is about 20 % cheaper.
-5. **Deliberate backdoor: no evidence.** What *is* established is that π has a
+5. **Weak keys and related keys (stage G): nothing usable beyond 3 rounds**
+   within the trail, multiplicative-relation and product-subspace models
+   studied.
+6. **Deliberate backdoor: no evidence.** What *is* established is that π has a
    hidden structure whose chance appearance is negligible, and that the
    designers' account of its origin fits it very poorly. That is a legitimate
    reason for distrust and for continued cryptanalysis. It does not show that
@@ -500,7 +621,6 @@ The reference cipher (`src/gost/kuznechik.py`) and the tables in
 - Differential clustering (beyond single characteristics) for the c = 02/e1
   classes at 3–4 rounds, compared against A-controls.
 - A larger N1 control (n ≥ 100 per family; about 4 h on 16 cores).
-- Weak-key and related-key analysis of the key schedule.
 - An independent audit of Streebog's use of π.
 - An independent audit of this repository by a third party.
 
@@ -522,6 +642,8 @@ python3 experiments/backdoor/linear_eigen.py               # B, spectrum of L (~
 python3 experiments/backdoor/bch_params.py                 # B, design freedom of L (~1 min)
 python3 experiments/interaction/run_stage_f.py --n 200 --seed 2     # F (~10 min)
 python3 experiments/interaction/run_stage_f.py --n 100 --seed 1     # F replication
+python3 experiments/keys/stage_g.py --n 2000 --seed 7              # G (~20 s)
+python3 experiments/keys/stage_g.py --n 1000 --seed 8              # G replication
 ```
 
 ## References

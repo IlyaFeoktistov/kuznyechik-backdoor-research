@@ -1,0 +1,41 @@
+G3 cross-ratios of L: 255 distinct; they generate a multiplicative group of order 255 (K* has 255)
+   => the only product subspaces with L(U) a product are U = 0 and U = full
+G4 key-schedule avalanche (200 keys x 256 single-bit flips; vectorised schedule checked against the reference)
+   mean flipped bits in K_1..K_10: 0.5 0.5 64.0 64.0 64.0 64.0 64.0 64.0 64.0 64.0
+   min over flips of mean flipped bits, K_3..K_10: 62.7  max: 65.5
+   min nonzero bytes of the round-key difference, K_1..K_10: [0, 0, 13, 13, 13, 14, 13, 13, 14, 13]
+G2 byte-diagonal F2-linear D with L D L^-1 byte-diagonal: F2-dimension 8; all of them are scalars c*I, c in K: True
+   pi: max N_K(c,d) = 7 (log2 p per S-box = -5.19), max N_T = 8; #(c,d) with N>=6: K 36, T 34
+   best log2 p of a multiplicative related-key chain, data path only, r = 1..9: -83 -174 -264 -348 -439 -530 -620 -709 -794
+   alternating (Feistel-compatible) chain, 2 rounds: -186
+   R.maxNK   : pi=  7  controls min/median/max = 6/7.0/10  p(>=pi)=0.9051
+   R.maxNT   : pi=  8  controls min/median/max = 6/7.0/10  p(>=pi)=0.2567
+   R.cntK_ge6: pi= 36  controls min/median/max = 10/38.0/246  p(>=pi)=0.6014
+   R.cntT_ge6: pi= 34  controls min/median/max = 10/38.0/246  p(>=pi)=0.6783
+   A.maxNK   : pi=  7  controls min/median/max = 6/7.0/10  p(>=pi)=0.9001
+   A.maxNT   : pi=  8  controls min/median/max = 6/7.0/10  p(>=pi)=0.2887
+   A.cntK_ge6: pi= 36  controls min/median/max = 12/36.0/246  p(>=pi)=0.6014
+   A.cntT_ge6: pi= 34  controls min/median/max = 14/38.0/244  p(>=pi)=0.6823
+   (2s)
+G1 related-key truncated trails (weight model, exact for branch number 17)
+   R  single-key  RK:ks=0  ks<=10  ks<=25  ks<=51  (data-path active S-boxes)
+   1           1        0       0       0       0
+   2          17        -       -       -       0
+   3          18        -       -       -       0
+   4          34        -       -       -       -
+   5          35        -       -       -       -
+   6          51        -       -       -       -
+   7          52        -       -       -       -
+   8          68        -       -       -       -
+   9          69        -       -       -       -
+   R=1 Pareto (ks, data) with ks <= 200: [(0, 0)]
+   R=2 Pareto (ks, data) with ks <= 200: [(35, 1), (36, 0)]
+   R=3 Pareto (ks, data) with ks <= 200: [(35, 1), (51, 0)]
+   R=4 Pareto (ks, data) with ks <= 200: [(71, 1)]
+   R=5 Pareto (ks, data) with ks <= 200: [(71, 2), (86, 1)]
+   R=6 Pareto (ks, data) with ks <= 200: [(107, 3), (108, 2), (122, 1)]
+   R=7 Pareto (ks, data) with ks <= 200: [(107, 3), (121, 2), (137, 1)]
+   R=8 Pareto (ks, data) with ks <= 200: [(143, 4), (144, 3), (157, 2)]
+   R=9 Pareto (ks, data) with ks <= 200: [(143, 4), (157, 3), (172, 2)]
+   rounds after which every RK trail (ks <= 51) has p <= 2^-130: R = 4  (6s)
+total 13s
