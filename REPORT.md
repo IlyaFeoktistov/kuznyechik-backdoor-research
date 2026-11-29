@@ -823,7 +823,20 @@ Stage I0 (literature coverage map and the plan for stage I): see [COVERAGE.md](C
 - Differential clustering (beyond single characteristics) for the c = 02/e1
   classes at 3–4 rounds, compared against A-controls.
 - A larger N1 control (n ≥ 100 per family; about 4 h on 16 cores).
-- An independent audit of Streebog's use of π.
+- **Next steps (status 2026-11-29; I0, I1 and H1 done). Pick one:**
+  1. **H follow-up.** Start sets with two or more free parameters (products of
+     cosets) and partial/probabilistic alignment: does the 2-round bound of H1
+     still hold? Then the real Streebog key schedule.
+  2. **I2: boomerang and differential-linear.** BCT and DLCT of π, including
+     hidden-field variants, against R and A controls; then 3–5-round sandwich
+     bounds. Not studied for Kuznyechik in the literature.
+  3. **I4: division property.** Bit-based division trails of π against random
+     degree-7 S-boxes. The best published attacks (7 rounds) are integral.
+     Needs a MILP/SAT solver to be installed first.
+  4. **I3: clustering** at 3–4 rounds, starting by reproducing Kiryukhin's exact
+     2-round MEDP (see the item above).
+  5. **J: final independent audit** of code, statistics and wording, then the
+     final report.
 - An independent audit of this repository by a third party.
 
 ## Reproduction
