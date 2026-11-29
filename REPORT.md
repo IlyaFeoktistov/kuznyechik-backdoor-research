@@ -352,7 +352,7 @@ already showed: a few bits in characteristics that cannot be used from
 
 ### E. Streebog
 
-Not studied. The conclusions above do not automatically carry over to Streebog,
+See stage H1 below. Conclusions for Kuznyechik do not automatically carry over to Streebog,
 which uses π in a different construction.
 
 ## Stage F: interaction of π with the linear layer
@@ -677,6 +677,101 @@ c = 01 at 5–7 rounds (G-test p down to 10⁻¹⁰).
 **Conclusion.** The 9-round observation is not reproduced. It is consistent
 with the maximum of noise over a screened family of tests. This closes R7.
 
+## Stage H1: Perrin's Open Problem 1 for Streebog (known-key coset propagation)
+
+Scripts are in `experiments/streebog/`, outputs in `results/streebog/`.
+`streebog.py` reproduces the RFC 6986 Example 1 hash. The parameters were
+extracted from the RFC into `data/streebog/params.json`.
+
+**The question.** Perrin (ToSC 2019, §5.3) asks: *"Is there a way to leverage
+the partition-preserving property of π to mount an attack against Streebog?"*
+- A TKlog maps multiplicative cosets μ·GF(16)* to additive cosets of GF(16).
+- Streebog's linear layer works over the same field as the TKlog.
+- Perrin notes that it is *"unclear what happens when multiple cells of the
+  input vector are active"*.
+
+Streebog differs from Kuznyechik in one way that matters. In the compression
+function the round keys are known to the attacker, and in free-start settings
+they are chosen. The argument we used for Kuznyechik, that an unknown key XOR
+destroys multiplicative cosets, therefore does not apply. We give the attacker
+known and freely chosen round keys, ignoring the key schedule. That is a
+*stronger* attacker than any real one.
+
+**Facts checked.**
+- Streebog's l is an 8×8 matrix over GF(2⁸)/0x11D in the natural byte
+  representation (all 30 irreducible polynomials tried; also 0x171 with
+  reversed bits). It equals Perrin's LF up to byte order and is a Cauchy matrix.
+- **H1a** (`h1_cosets.py --n 1000 --seed 13`). Of all 272 cosets c ⊕ λ·GF(16)
+  and 17 multiplicative cosets, π and π⁻¹ map to structured sets (affine
+  dimension ≤ 5, or ≥ 8 points in one multiplicative coset) **only** in the
+  cases the TKlog already explains:
+  - λ·GF(16) = λ·GF(16)* ∪ {0} under π;
+  - cosets of GF(16) itself under π⁻¹.
+
+  The count of unexplained cases is 0. Every one of the 2000 controls is far
+  from π (p ≤ 1/1001).
+- **Inner function.** From R1, π(α^(μ+17t)) = κ(16−μ) ⊕ α^(17·s(t)) for μ ≠ 0.
+  So after π every such cell is a constant ⊕ w(t), with the **same** w for all
+  cosets.
+
+**H1c: lemma for two active cells** (`h1c_two_cells.py`, exhaustive).
+- Setup: two cells on multiplicative cosets μ₁, μ₂, driven by one parameter
+  t ∈ ℤ₁₅ with relative index shift e, combined with field coefficients
+  (1, m). That is 17·17·15·255 = 1 105 425 cases.
+- Result: the output is an affine 4-space, the only shape π can process
+  further, **if and only if** one of the following holds:
+  - (i) the two cells share the same index function: e = 0 and μ₁, μ₂ are both
+    nonzero or both zero;
+  - (ii) m ∈ GF(16)*.
+- In every other case the affine dimension is ≥ 5. No exceptions were found.
+
+**H1b: propagation through Streebog rounds** (`h1b_propagate.py --n 200 --seed 17`).
+- Setup: a 15-state set that starts on multiplicative cosets. At every round
+  the attacker picks each key byte so that every byte that can be aligned
+  becomes exactly λ·GF(16)*.
+- Start families tried:
+  - every single start byte and coset (64 × 17);
+  - all 255 subsets of a word's bytes with a common parameter;
+  - 2000 random multi-word starts.
+
+| | round 1 | round 2 | round 3 |
+|---|---|---|---|
+| best start, Streebog l | 8 aligned bytes | **64 aligned** | **0 aligned**, all 64 bytes affine dim 7–8 |
+| subset starts (255) | — | all reach 2 | none reach 3 |
+| random Cauchy MDS over 0x11D (200) | | all reach 2 | none reach 3 |
+
+Why it stops at round 3:
+- In rounds 1–2 the transposition P leaves one active cell per word, so the
+  structure survives with chosen keys.
+- In round 3 all 8 cells of each word are active. By the lemma, alignment then
+  needs either all 8 coefficients of a column in one GF(16)*-class or all 8
+  index shifts equal.
+- In Streebog's l at most 2 entries of a column share a class. The index shifts
+  are set by the logarithms of the coefficients, and key XOR cannot change
+  them.
+- The inverse direction (π⁻¹, L⁻¹) needs coefficients in GF(16)* in every
+  active cell. L⁻¹ has at most 3 per column, so the chain stops after one
+  round. L⁻¹ has 8 such entries in total against a median of 4 for random
+  Cauchy matrices (p = 0.039). That is one of several comparisons looked at, so
+  it is not significant.
+
+**Answer within this model.** Even with known and freely chosen round keys,
+the partition structure of π propagates through **exactly 2 rounds** of
+Streebog's 12-round cipher E. This holds for every start we tried. It is the
+same for random MDS layers over the same field, so it is not specific to
+Streebog's l. The obstacle is exactly the multi-cell case Perrin left open,
+and the lemma above characterises it.
+
+**Not covered.**
+- Starting sets with more than one free parameter, e.g. products of cosets.
+- Probabilistic, partial-alignment versions of the property.
+- The real key schedule, which can only make things harder.
+- Compression-function attacks that use other techniques, e.g. rebound attacks.
+
+Known attacks on Streebog reach 9.5 rounds (collision on the compression
+function; secondary source, not checked against the paper) by generic techniques,
+far beyond this 2-round property.
+
 ## Issues found in the earlier scripts
 
 - `experiments/sbox_analysis.py` computes nonlinearity from the 8 single output
@@ -752,6 +847,10 @@ python3 experiments/interaction/run_stage_f.py --n 100 --seed 1     # F replicat
 python3 experiments/keys/stage_g.py --n 2000 --seed 7              # G (~20 s)
 python3 experiments/keys/stage_g.py --n 1000 --seed 8              # G replication
 python3 experiments/i1/validate_ecd.py --log2n 25 --seed 11        # I1 (~40 min)
+python3 experiments/streebog/streebog.py                           # Streebog self-test (RFC 6986)
+python3 experiments/streebog/h1_cosets.py --n 1000 --seed 13       # H1a
+python3 experiments/streebog/h1c_two_cells.py                      # H1c
+python3 experiments/streebog/h1b_propagate.py --n 200 --seed 17    # H1b (~2 min)
 ```
 
 ## References

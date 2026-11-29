@@ -1,0 +1,20 @@
+Streebog l as 8x8 matrix over 0x11D (rows = input byte k, cols = output byte j):
+   83 e0 8e 2b 4b 31 1c 64
+   18 dc f5 9e 4f 47 8b a4
+   28 77 32 8a d9 86 7d f9
+   9e a8 10 18 65 8c 06 5b
+   38 c1 93 ba 8c 65 21 03
+   50 89 8a 32 a9 9c cc ac
+   8e 98 83 1a 01 0f b6 46
+   64 87 46 b2 07 8b 47 83
+fast LPS agrees with the RFC implementation; M is Cauchy: True
+   largest number of entries of one column in the same G*-coset: [1, 2, 1, 2, 2, 2, 2, 2]
+best start q=0, mu=1: rounds with no broken byte = 2
+    {'round': 1, 'const': 56, 'aligned': 8, 'broken': 0, 'max_adim': 4, 'min_adim': 4}
+    {'round': 2, 'const': 0, 'aligned': 64, 'broken': 0, 'max_adim': 4, 'min_adim': 4}
+    {'round': 3, 'const': 0, 'aligned': 0, 'broken': 64, 'max_adim': 8, 'min_adim': 7}
+subset starts in one word (255): clean-round histogram {2: 255}
+random multi-word starts (2000): clean-round histogram {1: 1901, 2: 99}
+random Cauchy MDS over 0x11D (n=200): clean rounds min/median/max = 2/2.0/2; share with >= 2: 1.000
+   aligned bytes after round 3: Streebog 0, controls max 0
+time 134s

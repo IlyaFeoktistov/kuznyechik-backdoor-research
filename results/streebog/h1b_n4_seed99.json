@@ -1,0 +1,255 @@
+{
+ "params": {
+  "n": 4,
+  "seed": 99,
+  "procs": 16
+ },
+ "M": [
+  [
+   131,
+   224,
+   142,
+   43,
+   75,
+   49,
+   28,
+   100
+  ],
+  [
+   24,
+   220,
+   245,
+   158,
+   79,
+   71,
+   139,
+   164
+  ],
+  [
+   40,
+   119,
+   50,
+   138,
+   217,
+   134,
+   125,
+   249
+  ],
+  [
+   158,
+   168,
+   16,
+   24,
+   101,
+   140,
+   6,
+   91
+  ],
+  [
+   56,
+   193,
+   147,
+   186,
+   140,
+   101,
+   33,
+   3
+  ],
+  [
+   80,
+   137,
+   138,
+   50,
+   169,
+   156,
+   204,
+   172
+  ],
+  [
+   142,
+   152,
+   131,
+   26,
+   1,
+   15,
+   182,
+   70
+  ],
+  [
+   100,
+   135,
+   70,
+   178,
+   7,
+   139,
+   71,
+   131
+  ]
+ ],
+ "column_class_max": [
+  1,
+  2,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "streebog": {
+  "q": 0,
+  "mu": 1,
+  "hist": [
+   {
+    "round": 1,
+    "const": 56,
+    "aligned": 8,
+    "broken": 0,
+    "max_adim": 4,
+    "min_adim": 4
+   },
+   {
+    "round": 2,
+    "const": 0,
+    "aligned": 64,
+    "broken": 0,
+    "max_adim": 4,
+    "min_adim": 4
+   },
+   {
+    "round": 3,
+    "const": 0,
+    "aligned": 0,
+    "broken": 64,
+    "max_adim": 8,
+    "min_adim": 7
+   }
+  ]
+ },
+ "controls": [
+  {
+   "seed": 99000000,
+   "clean_rounds": 2,
+   "aligned_total": 72,
+   "round_hist": [
+    {
+     "round": 1,
+     "const": 56,
+     "aligned": 8,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 2,
+     "const": 0,
+     "aligned": 64,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 3,
+     "const": 0,
+     "aligned": 0,
+     "broken": 64,
+     "max_adim": 8,
+     "min_adim": 7
+    }
+   ]
+  },
+  {
+   "seed": 99000001,
+   "clean_rounds": 2,
+   "aligned_total": 72,
+   "round_hist": [
+    {
+     "round": 1,
+     "const": 56,
+     "aligned": 8,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 2,
+     "const": 0,
+     "aligned": 64,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 3,
+     "const": 0,
+     "aligned": 0,
+     "broken": 64,
+     "max_adim": 8,
+     "min_adim": 7
+    }
+   ]
+  },
+  {
+   "seed": 99000002,
+   "clean_rounds": 2,
+   "aligned_total": 72,
+   "round_hist": [
+    {
+     "round": 1,
+     "const": 56,
+     "aligned": 8,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 2,
+     "const": 0,
+     "aligned": 64,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 3,
+     "const": 0,
+     "aligned": 0,
+     "broken": 64,
+     "max_adim": 8,
+     "min_adim": 7
+    }
+   ]
+  },
+  {
+   "seed": 99000003,
+   "clean_rounds": 2,
+   "aligned_total": 72,
+   "round_hist": [
+    {
+     "round": 1,
+     "const": 56,
+     "aligned": 8,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 2,
+     "const": 0,
+     "aligned": 64,
+     "broken": 0,
+     "max_adim": 4,
+     "min_adim": 4
+    },
+    {
+     "round": 3,
+     "const": 0,
+     "aligned": 0,
+     "broken": 64,
+     "max_adim": 8,
+     "min_adim": 7
+    }
+   ]
+  }
+ ]
+}

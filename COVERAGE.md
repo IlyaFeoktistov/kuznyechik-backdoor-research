@@ -87,7 +87,7 @@ pre-whitening.
 | **MITM / structural** | 5–6 rounds (#1, #2), exact L coefficients | not studied (**N**) | Low priority: these attacks do not depend on π |
 | **Invariants / partitions / weak keys** | #17–#19: none for Kuznyechik | A: coset partitions invariant under all keys (**M**), nonlinear invariants of degree ≤ 2 for S (**E**); G3: product-form subspaces for any key (**M**) | Non-product subspaces; invariants of degree > 2 combining several S-boxes (**N**; partly covered by #18, S) |
 | **Related key** | 3–5 rounds, only with a 2-round key schedule (#14–#16) | G1 truncated trails for the full schedule (**M** for the weight model, **H** for probabilities); G2/G2b classification of block-monomial linear key relations (**M**) plus the S-box test (**E**) | Related-key differentials with clustering, related-key boomerang (**N**) |
-| **TKlog-specific** | #11, #12; Perrin's Open Problem 1 (Streebog) | R1–R2 (**E**); R3–R6, F (**E**); C (**H**); G2: no multiplicative self-similarity even over T (**E**) | Multiplicative-coset multisets (**N**); the Streebog question is stage H |
+| **TKlog-specific** | #11, #12; Perrin's Open Problem 1 (Streebog) | R1–R2 (**E**); R3–R6, F (**E**); C (**H**); G2: no multiplicative self-similarity even over T (**E**) | Multiplicative-coset multisets (**N**); Streebog: Perrin's Open Problem 1 answered within the known-key coset-propagation model, exactly 2 of 12 rounds (H1, **M/E**) |
 
 ### Notes on project items that duplicate published work
 
